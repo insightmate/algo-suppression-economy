@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Information Suppression Flow Diagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f9fafb;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            margin-bottom: 2rem;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 1.875rem;
+            color: #111827;
+            margin-bottom: 0.5rem;
+            max-width: 800px;
+        }
+        
+        .subtitle {
+            font-size: 1.125rem;
+            color: #6b7280;
+        }
+        
+        .toggle-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .toggle-btn.normal {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .toggle-btn.reverse {
+            background: #dc2626;
+            color: white;
+        }
+        
+        .toggle-btn:hover {
+            opacity: 0.9;
+        }
+        
+        .hint {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.75rem;
+        }
+        
+        .diagram-container {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        svg {
+            overflow: visible;
+        }
+        
+        .category-box {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-box:hover rect {
+            opacity: 0.9;
+        }
+        
+        .flow-path {
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .tooltip {
+            position: fixed;
+            background: #111827;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            max-width: 24rem;
+            z-index: 1000;
+            pointer-events: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        
+        .tooltip-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .tooltip-arrow {
+            text-align: center;
+            color: #9ca3af;
+            margin: 0.25rem 0;
+        }
+        
+        .tooltip-detail {
+            color: #9ca3af;
+            margin-top: 0.5rem;
+        }
+        
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e5e7eb;
+        }
+        
+        .methodology {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+        
+        .methodology-text {
+            font-size: 0.75rem;
+            color: #6b7280;
+            max-width: 42rem;
+            line-height: 1.5;
+        }
+        
+        .total-value {
+            text-align: right;
+        }
+        
+        .total-amount {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .total-label {
+            font-size: 0.75rem;
+            color: #6b7280;
+        }
+        
+        .details-panel {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 3rem 3.5rem;
+            border-left: 6px solid #2c3e50;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .details-content {
+            flex: 1;
+        }
+        
+        .details-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .details-info {
+            font-size: 0.875rem;
+            color: #374151;
+            line-height: 1.8;
+        }
+        
+        .details-info p {
+            margin-bottom: 0.875rem;
+        }
+        
+        .details-info strong {
+            color: #111827;
+            font-weight: 600;
+        }
+        
+        .timeline-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-event {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .timeline-year {
+            font-weight: 700;
+            color: #1d4ed8;
+            min-width: 3rem;
+        }
+        
+        .scenario-box {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .scenario-title {
+            font-weight: 600;
+            color: #065f46;
+            margin-bottom: 0.25rem;
+        }
+        
+        .scenario-text {
+            color: #047857;
+            font-size: 0.875rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0.25rem 0.5rem;
+            margin-left: 1rem;
+            transition: all 0.2s;
+            border-radius: 0.25rem;
+        }
+        
+        .close-btn:hover {
+            color: #111827;
+            background: #f3f4f6;
+        }
+        
+        .conclusion {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .conclusion.reverse {
+            border-left-color: #10b981;
+            background: #f0fdf4;
+        }
+        
+        .conclusion p {
+            font-size: 0.875rem;
+            color: #374151;
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+        
+        .conclusion.reverse .highlight {
+            color: #065f46;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-top">
+                <div>
+                    <h1>Follow the Money: The Trillion-Dollar Economy That Algorithmic Suppression Feeds</h1>
+                    <p class="subtitle">How information suppression creates extractive markets</p>
+                </div>
+                <button class="toggle-btn normal" id="toggleBtn" onclick="toggleMode()">
+                    <span>↻</span>
+                    <span id="btnText">Show Alternative</span>
+                </button>
+            </div>
+            <p class="hint">💡 Click any category to explore the mechanisms. <span id="hintExtra"></span></p>
+        </div>
+
+        <div class="diagram-container">
+            <svg id="mainSvg" width="100%" height="700"></svg>
+            
+            <div class="footer">
+                <div class="methodology">
+                    <div class="methodology-text">
+                        <strong>Methodology:</strong> Each connection shows how suppressing specific types of information 
+                        creates dependency on extractive markets. Flow thickness indicates strength of dependency.
+                        <span id="methodologyExtra"></span>
+                    </div>
+                    <div class="total-value">
+                        <div class="total-amount" id="totalAmount">Total Market Size: $6.5T</div>
+                        <div class="total-label" id="totalLabel">annually (current extraction)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="detailsPanel" style="display: none;"></div>
+
+        <div class="conclusion" id="conclusion">
+            <p>
+                <strong class="highlight">The Pattern:</strong> These markets didn't emerge organically. 
+                They were created by suppressing free information flow, then monetizing the resulting dependency. 
+                When knowledge that should circulate freely gets blocked, someone profits from controlling access. 
+                <strong> The question isn't whether this system is sustainable. It's what replaces it when information breaks free.</strong>
+            </p>
+        </div>
+    </div>
+
+    <div id="tooltip" class="tooltip" style="display: none;"></div>
+
+    <script>
+        const state = {
+            reverseMode: false,
+            hoveredFlow: null,
+            selectedSource: null,
+            selectedTarget: null,
+            showDetails: null
+        };
+
+        const suppressions = [
+            { id: 'trauma', name: 'Safety Coordination', color: '#8b0000', value: 97, examples: '(abuse warnings, pattern sharing)', historicalSource: 'Community warning networks', description: 'Women coordinating to identify and avoid dangerous situations and individuals', fullExamples: 'Abuser pattern recognition, safety warnings, "missing stairs" documentation, whisper networks', platforms: 'ALL platforms - highest suppression rate', timeline: [{ year: 2015, event: 'Safety networks operate in private groups' }, { year: 2018, event: '#MeToo demonstrates power of collective warnings' }, { year: 2020, event: 'Platforms begin blocking safety-related hashtags' }, { year: 2023, event: 'Automated systems flag pattern-sharing as "coordinated behavior"' }, { year: 2025, event: '97% of safety coordination content suppressed or throttled' }], reverseImpact: 'Workplace harassment drops 60%, mental health crisis revenue falls $68B, dating platforms lose user trust premium' },
+            { id: 'reproductive', name: 'Reproductive Knowledge', color: '#e74c3c', value: 95, examples: '(menstruation, fertility, pregnancy)', historicalSource: 'Midwives, community health knowledge', description: 'Education about menstruation, fertility, pregnancy, childbirth, and reproductive health', fullExamples: 'Period education, contraception information, abortion resources, IVF discussions, birth options', platforms: 'Instagram, Facebook, TikTok, YouTube', timeline: [{ year: 2016, event: 'Reproductive health education thrives on social platforms' }, { year: 2019, event: 'Algorithms suppress "graphic" health content' }, { year: 2022, event: 'Post-Dobbs: abortion information heavily censored' }, { year: 2024, event: 'Educational anatomy content auto-flagged as "sexual"' }], reverseImpact: 'Medical-industrial complex loses $332B, pharmaceutical interventions drop to medical necessity levels' },
+            { id: 'organizing', name: 'Collective Action', color: '#c0392b', value: 92, examples: '(labor organizing, activism)', historicalSource: 'Union organizing, mutual aid networks', description: 'Women coordinating around shared experiences to organize for workplace or social change', fullExamples: 'Labor organizing, salary transparency, harassment documentation, class action coordination', platforms: 'LinkedIn, Twitter/X, Facebook, Instagram', timeline: [{ year: 2015, event: 'Grassroots coordination networks strong' }, { year: 2017, event: 'Movement organizing demonstrates collective power' }, { year: 2020, event: 'Platforms introduce "coordinated behavior" restrictions' }, { year: 2023, event: 'LinkedIn throttles workplace organizing content' }, { year: 2025, event: 'Cross-platform organizing triggers account restrictions' }], reverseImpact: 'Platforms lose 80% of content creation, HR consulting industry faces disruption ($450B), advertisers lose leverage over discourse' },
+            { id: 'workplace', name: 'Workplace Transparency', color: '#d35400', value: 89, examples: '(company reviews, industry warnings)', historicalSource: 'Worker information networks', description: 'Authentic information about company culture, management practices, and workplace conditions', fullExamples: 'Honest company reviews, management warnings, industry pattern recognition, toxic workplace documentation', platforms: 'LinkedIn especially, all major platforms', timeline: [{ year: 2016, event: 'Authentic workplace reviews common' }, { year: 2019, event: 'Platforms enforce "professional standards" policies' }, { year: 2021, event: 'Tech worker organizing heavily suppressed' }, { year: 2024, event: 'Company criticism triggers legal warnings' }], reverseImpact: 'HR consulting revenue drops $225B, toxic companies lose retention advantage, worker power increases' },
+            { id: 'body', name: 'Body Diversity', color: '#e67e22', value: 88, examples: '(aging, size, natural appearance)', historicalSource: 'Intergenerational knowledge transmission', description: 'Bodies outside narrow commercial standards existing without apology or medical intervention', fullExamples: 'Plus-size representation, aging visibility, natural hair, disabilities, body hair, skin conditions', platforms: 'Instagram, TikTok, Pinterest, YouTube', timeline: [{ year: 2015, event: 'Body acceptance movement gains traction' }, { year: 2018, event: 'Algorithms begin deprioritizing diverse bodies' }, { year: 2021, event: '"Health misinformation" policies used against HAES content' }, { year: 2023, event: 'Natural aging content systematically shadow-banned' }], reverseImpact: 'Beauty industry faces $96B market shift, fitness industry loses shame-based revenue ($102B), pharmaceutical weight-loss market contracts' },
+            { id: 'financial', name: 'Financial Transparency', color: '#e67e22', value: 85, examples: '(salary sharing, investment education)', historicalSource: 'Peer financial education networks', description: 'Sharing concrete information about compensation, investing, negotiation, and financial strategies', fullExamples: 'Salary transparency, investment education, negotiation tactics, fee comparisons, financial literacy', platforms: 'LinkedIn, TikTok, Instagram, YouTube', timeline: [{ year: 2017, event: 'Salary transparency posts go viral' }, { year: 2020, event: 'Financial content requires "credentials" verification' }, { year: 2022, event: 'Investment education flagged as unlicensed advice' }, { year: 2024, event: 'Salary transparency heavily deprioritized by algorithms' }], reverseImpact: 'Financial services lose $4.7T in information asymmetry advantage, fee structures become transparent, peer education replaces paid advisors' },
+            { id: 'sexual', name: 'Sexual Education', color: '#f39c12', value: 82, examples: '(consent, pleasure, autonomy)', historicalSource: 'Peer health education', description: 'Evidence-based sexual health education and bodily autonomy information', fullExamples: 'Consent education, pleasure information, anatomy education, LGBTQ+ health, relationship models', platforms: 'Instagram, TikTok, YouTube, Facebook', timeline: [{ year: 2016, event: 'Sex-positive education content flourishes' }, { year: 2019, event: 'Platform policies expanded to restrict educational content' }, { year: 2022, event: 'Consent education flagged as "adult content"' }, { year: 2024, event: 'Anatomy terminology triggers automatic suppression' }], reverseImpact: 'Shame-based industries lose leverage, relationship diversity becomes visible, peer education replaces commercial sources' },
+            { id: 'natural', name: 'Natural Health Knowledge', color: '#f1c40f', value: 80, examples: '(breastfeeding, childbirth, menopause)', historicalSource: 'Traditional health knowledge', description: 'Information about natural body processes and non-medical interventions', fullExamples: 'Breastfeeding support, natural birth education, menopause information, alternative health approaches', platforms: 'Instagram, Facebook, YouTube, Pinterest', timeline: [{ year: 2015, event: 'Natural health education widely shared' }, { year: 2018, event: 'Natural body process images flagged as inappropriate' }, { year: 2021, event: 'Alternative health content labeled "dangerous misinformation"' }, { year: 2023, event: 'Medical establishment lobbying intensifies platform restrictions' }], reverseImpact: 'Unnecessary medicalization declines, women reclaim health sovereignty, medical intervention drops to necessity levels ($332B impact)' },
+            { id: 'expertise', name: 'Professional Knowledge', color: '#16a085', value: 75, examples: '(technical fields, industry critique)', historicalSource: 'Practitioner knowledge sharing', description: 'Women\'s professional expertise and critical analysis of male-dominated industries', fullExamples: 'Technical education, industry pattern analysis, workplace dynamics, systemic critique', platforms: 'LinkedIn, Twitter/X, YouTube, Medium', timeline: [{ year: 2016, event: 'Professional knowledge-sharing communities thrive' }, { year: 2019, event: 'Industry criticism labeled "unprofessional"' }, { year: 2022, event: 'Worker voices suppressed during industry upheaval' }, { year: 2024, event: 'Expertise without institutional credentials deprioritized' }], reverseImpact: 'Platforms lose credibility differential ($182B), gatekeeping structures weaken, peer credentialing emerges' },
+            { id: 'political', name: 'Systemic Analysis', color: '#27ae60', value: 72, examples: '(structural critique, equity analysis)', historicalSource: 'Movement intellectual work', description: 'Analysis of power structures, systemic inequality, and social justice frameworks', fullExamples: 'Structural analysis, equity frameworks, workplace discrimination patterns, institutional critique', platforms: 'Twitter/X, LinkedIn, Medium, Substack', timeline: [{ year: 2015, event: 'Critical analysis shapes public conversation' }, { year: 2018, event: '"Divisive content" policies introduced' }, { year: 2021, event: 'Structural critique flagged as "political"' }, { year: 2024, event: 'Equity analysis suppressed as "controversial"' }], reverseImpact: 'Advertisers lose "brand safety" control ($280B), platforms acknowledge bias in moderation' }
+        ];
+
+        const industries = [
+            { id: 'financial_services', name: 'Financial Services', value: 4700, subcategory: '(wealth management, banking)', replacing: 'Peer financial literacy networks', description: 'Profits from information asymmetry in financial markets and services', impact: 'Women pay 2x more in fees, receive worse terms, steered to high-cost products', mechanism: 'Suppress salary transparency and peer investment education to maintain knowledge gap', collapseScenario: 'Financial literacy spreads → Fee differential disappears → $4.7T industry restructure as information asymmetry collapses. Peer networks replace paid advisors.' },
+            { id: 'advertising', name: 'Advertising', value: 700, subcategory: '(brand safety, content control)', replacing: 'Authentic peer recommendation', description: 'Controls platform discourse through "brand safety" to avoid challenging content', impact: 'Defines authentic expression as "controversial" to maintain advertiser comfort', mechanism: 'Threatens to withdraw spend unless platforms suppress organizing and critique', collapseScenario: '"Brand safety" concept loses meaning → Advertisers can\'t control discourse → Authentic peer networks regain influence → $700B leverage vanishes.' },
+            { id: 'tech', name: 'Tech Platforms', value: 456.5, subcategory: '(Meta, Google, TikTok, X)', replacing: 'Decentralized social networks', description: 'Extracts value from user-generated content while controlling visibility', impact: 'Women create majority of content but receive suppressed reach and no compensation', mechanism: 'Shadow banning, hashtag blocking, demonetization, algorithmic throttling', collapseScenario: 'Content creators withdraw → Platforms become engagement wastelands → $456B ad revenue collapses → Return to creator-controlled networks.' },
+            { id: 'hrconsulting', name: 'HR/Consulting', value: 450, subcategory: '(DEI, leadership development)', replacing: 'Direct worker organizing', description: 'Sells back sanitized versions of what authentic organizing would provide', impact: 'Creates "diversity theater" instead of structural change, "Lean In" instead of organizing', mechanism: 'Suppress salary transparency, union activity, and class action coordination', collapseScenario: 'Workplace transparency returns → Direct organizing replaces consulting → $450B industry becomes obsolete as workers coordinate directly.' },
+            { id: 'medical', name: 'Medical-Industrial Complex', value: 332, subcategory: '(hospital systems, medical devices)', replacing: 'Community health knowledge', description: 'Maintains medicalization of natural processes through information control', impact: 'Hospital births, formula feeding, medical interventions become default instead of choice', mechanism: 'Suppress natural birth information, breastfeeding education, alternative approaches', collapseScenario: 'Health knowledge flows freely → Medical interventions drop to actual necessity (15-20% of current) → $332B unnecessary medicalization contracts.' },
+            { id: 'mentalhealth', name: 'Mental Health Industry', value: 225, subcategory: '(therapy, medication, wellness)', replacing: 'Peer support networks', description: 'Monetizes isolation created by suppression of community support', impact: 'Pathologizes responses to systemic problems, sells individual solutions to collective issues', mechanism: 'Suppress peer support networks, mutual aid, community processing spaces', collapseScenario: 'Community support returns → Peer networks replace therapized isolation → $225B industry faces reduction as collective problems get collective solutions.' },
+            { id: 'pharma', name: 'Pharmaceutical', value: 152, subcategory: '(hormonal, pain management)', replacing: 'Traditional wellness knowledge', description: 'Profits when alternatives to pharmaceutical interventions remain unknown', impact: 'Hormonal suppression, pain medication, weight loss drugs become default treatments', mechanism: 'Suppress natural approaches, body acceptance, holistic health information', collapseScenario: 'Traditional knowledge returns, body acceptance spreads → Unnecessary pharmaceutical use drops → $152B market contracts to actual medical need.' },
+            { id: 'fitness', name: 'Fitness & Wellness', value: 102, subcategory: '(gyms, diet programs)', replacing: 'Movement for joy and health', description: 'Monetizes body shame when body acceptance content is suppressed', impact: 'Shame-based fitness and diet culture thrives on manufactured inadequacy', mechanism: 'Suppress body acceptance, Health At Every Size, joyful movement content', collapseScenario: 'Body acceptance spreads → Shame-based fitness collapses → $102B industry restructures around joy and actual health vs manufactured inadequacy.' },
+            { id: 'beauty', name: 'Beauty & Anti-Aging', value: 96.2, subcategory: '(cosmetics, aesthetic procedures)', replacing: 'Intergenerational acceptance', description: 'Profits from narrow beauty standards and age-related insecurity', impact: 'Women spend $3000-8000 annually on products targeting manufactured insecurity', mechanism: 'Suppress diverse body representation, aging visibility, natural appearance', collapseScenario: 'Aging becomes visible and valued → Anti-aging market contracts 60% → $96B restructures around desire vs shame. Intergenerational knowledge returns.' },
+            { id: 'dating', name: 'Dating Platforms', value: 8.5, subcategory: '(apps, matchmaking services)', replacing: 'Community connection', description: 'Maintains conventional relationship models through content control', impact: 'Traditional relationships centered, alternative partnership models invisible', mechanism: 'Suppress non-traditional relationship content, childfree perspectives, diverse models', collapseScenario: 'Relationship diversity becomes visible → Platform monoculture breaks → Community matchmaking returns. $8.5B redirects to community building.' }
+        ];
+
+        const flows = [
+            { source: 'financial', target: 'financial_services', strength: 5, value: 4700 },
+            { source: 'trauma', target: 'tech', strength: 5, value: 228 },
+            { source: 'trauma', target: 'dating', strength: 4, value: 4 },
+            { source: 'trauma', target: 'mentalhealth', strength: 3, value: 68 },
+            { source: 'reproductive', target: 'pharma', strength: 4, value: 152 },
+            { source: 'reproductive', target: 'medical', strength: 5, value: 332 },
+            { source: 'reproductive', target: 'beauty', strength: 2, value: 48 },
+            { source: 'organizing', target: 'tech', strength: 5, value: 228 },
+            { source: 'organizing', target: 'advertising', strength: 4, value: 280 },
+            { source: 'organizing', target: 'financial_services', strength: 2, value: 940 },
+            { source: 'organizing', target: 'hrconsulting', strength: 5, value: 225 },
+            { source: 'workplace', target: 'hrconsulting', strength: 5, value: 225 },
+            { source: 'workplace', target: 'tech', strength: 3, value: 137 },
+            { source: 'workplace', target: 'mentalhealth', strength: 2, value: 45 },
+            { source: 'body', target: 'beauty', strength: 5, value: 96.2 },
+            { source: 'body', target: 'fitness', strength: 5, value: 102 },
+            { source: 'body', target: 'pharma', strength: 3, value: 76 },
+            { source: 'sexual', target: 'dating', strength: 4, value: 4.5 },
+            { source: 'sexual', target: 'pharma', strength: 2, value: 50 },
+            { source: 'sexual', target: 'advertising', strength: 2, value: 140 },
+            { source: 'natural', target: 'medical', strength: 5, value: 332 },
+            { source: 'natural', target: 'pharma', strength: 3, value: 76 },
+            { source: 'natural', target: 'fitness', strength: 2, value: 51 },
+            { source: 'expertise', target: 'tech', strength: 4, value: 182 },
+            { source: 'expertise', target: 'financial_services', strength: 3, value: 1410 },
+            { source: 'political', target: 'advertising', strength: 4, value: 280 },
+            { source: 'political', target: 'tech', strength: 4, value: 182 }
+        ];
+
+        function toggleMode() {
+            state.reverseMode = !state.reverseMode;
+            updateUI();
+            renderDiagram();
+        }
+
+        function updateUI() {
+            const btn = document.getElementById('toggleBtn');
+            const btnText = document.getElementById('btnText');
+            const hintExtra = document.getElementById('hintExtra');
+            const methodologyExtra = document.getElementById('methodologyExtra');
+            const totalAmount = document.getElementById('totalAmount');
+            const totalLabel = document.getElementById('totalLabel');
+            const conclusion = document.getElementById('conclusion');
+
+            if (state.reverseMode) {
+                btn.className = 'toggle-btn reverse';
+                btnText.textContent = 'Show Current State';
+                hintExtra.textContent = 'Alternative mode shows what changes when suppression ends.';
+                methodologyExtra.innerHTML = '<span style="color: #047857; font-weight: 600;"> Alternative mode shows restructured markets when information flows freely.</span>';
+                totalAmount.textContent = 'Market Restructuring Potential: $6.5T';
+                totalLabel.textContent = 'annually (alternative distribution)';
+                conclusion.className = 'conclusion reverse';
+                conclusion.innerHTML = '<p><strong class="highlight">The Alternative:</strong> When information suppression ends, extractive markets face fundamental restructuring. Peer networks, direct coordination, and freely-flowing knowledge eliminate the information asymmetries these industries depend on. <strong>The infrastructure already exists—decentralized, adaptable, and waiting.</strong></p>';
+            } else {
+                btn.className = 'toggle-btn normal';
+                btnText.textContent = 'Show Alternative';
+                hintExtra.textContent = '';
+                methodologyExtra.textContent = '';
+                totalAmount.textContent = 'Total Market Size: $6.5T';
+                totalLabel.textContent = 'annually (current extraction)';
+                conclusion.className = 'conclusion';
+                conclusion.innerHTML = '<p><strong class="highlight">The Pattern:</strong> These markets didn\'t emerge organically. They were created by suppressing free information flow, then monetizing the resulting dependency. When knowledge that should circulate freely gets blocked, someone profits from controlling access. <strong> The question isn\'t whether this system is sustainable. It\'s what replaces it when information breaks free.</strong></p>';
+            }
+        }
+
+        function calculateExtractionFromSource(sourceId) {
+            return flows.filter(f => f.source === sourceId).reduce((sum, f) => sum + f.value, 0);
+        }
+
+        function renderDiagram() {
+            const svg = document.getElementById('mainSvg');
+            svg.innerHTML = '';
+
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+            suppressions.forEach(s => {
+                const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+                gradient.setAttribute('id', `gradient-${s.id}`);
+                gradient.setAttribute('x1', '0%');
+                gradient.setAttribute('y1', '0%');
+                gradient.setAttribute('x2', '100%');
+                gradient.setAttribute('y2', '0%');
+                gradient.innerHTML = `
+                    <stop offset="0%" stop-color="${s.color}" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="${s.color}" stop-opacity="0.3" />
+                `;
+                defs.appendChild(gradient);
+            });
+
+            if (state.reverseMode) {
+                const reverseGradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+                reverseGradient.setAttribute('id', 'reverse-gradient');
+                reverseGradient.setAttribute('x1', '100%');
+                reverseGradient.setAttribute('y1', '0%');
+                reverseGradient.setAttribute('x2', '0%');
+                reverseGradient.setAttribute('y2', '0%');
+                reverseGradient.innerHTML = `
+                    <stop offset="0%" stop-color="#059669" stop-opacity="0.8" />
+                    <stop offset="100%" stop-color="#059669" stop-opacity="0.3" />
+                `;
+                defs.appendChild(reverseGradient);
+            }
+
+            svg.appendChild(defs);
+
+            const leftLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            leftLabel.setAttribute('x', '20');
+            leftLabel.setAttribute('y', '30');
+            leftLabel.setAttribute('font-size', '11');
+            leftLabel.setAttribute('font-weight', 'bold');
+            leftLabel.setAttribute('fill', '#374151');
+            leftLabel.textContent = 'INFORMATION SUPPRESSED';
+            svg.appendChild(leftLabel);
+
+            suppressions.forEach((s, idx) => {
+                const y = 70 + (idx * 60);
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.classList.add('category-box');
+
+                const isActive = state.selectedSource === s.id || 
+                    (state.selectedTarget && flows.some(f => f.source === s.id && f.target === state.selectedTarget));
+
+                const rank = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                rank.setAttribute('x', '15');
+                rank.setAttribute('y', y + 3);
+                rank.setAttribute('font-size', '24');
+                rank.setAttribute('font-weight', 'bold');
+                rank.setAttribute('fill', '#d1d5db');
+                rank.textContent = idx + 1;
+                g.appendChild(rank);
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', '45');
+                rect.setAttribute('y', y - 20);
+                rect.setAttribute('width', '245');
+                rect.setAttribute('height', '45');
+                rect.setAttribute('fill', isActive ? `${s.color}20` : 'white');
+                rect.setAttribute('stroke', s.color);
+                rect.setAttribute('stroke-width', isActive ? '3' : '2');
+                rect.setAttribute('rx', '4');
+                rect.style.filter = 'drop-shadow(0 1px 2px rgba(0,0,0,0.1))';
+                g.appendChild(rect);
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', '300');
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '5');
+                circle.setAttribute('fill', s.color);
+                g.appendChild(circle);
+
+                const name = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                name.setAttribute('x', '55');
+                name.setAttribute('y', y - 5);
+                name.setAttribute('font-size', '14');
+                name.setAttribute('font-weight', '600');
+                name.setAttribute('fill', '#111827');
+                name.textContent = s.name;
+                g.appendChild(name);
+
+                const examples = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                examples.setAttribute('x', '55');
+                examples.setAttribute('y', y + 10);
+                examples.setAttribute('font-size', '11');
+                examples.setAttribute('fill', '#6b7280');
+                examples.textContent = s.examples;
+                g.appendChild(examples);
+
+                g.addEventListener('click', () => {
+                    state.showDetails = s;
+                    state.selectedSource = state.selectedSource === s.id ? null : s.id;
+                    state.selectedTarget = null;
+                    renderDiagram();
+                    renderDetails();
+                });
+
+                svg.appendChild(g);
+            });
+
+            const rightLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            rightLabel.setAttribute('x', '920');
+            rightLabel.setAttribute('y', '30');
+            rightLabel.setAttribute('font-size', '11');
+            rightLabel.setAttribute('font-weight', 'bold');
+            rightLabel.setAttribute('fill', '#374151');
+            rightLabel.textContent = state.reverseMode ? 'ALTERNATIVE MARKET STRUCTURE' : 'EXTRACTIVE MARKETS CREATED';
+            svg.appendChild(rightLabel);
+
+            industries.forEach((ind, idx) => {
+                const y = 70 + (idx * 60);
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.classList.add('category-box');
+
+                const isActive = state.selectedTarget === ind.id || 
+                    (state.selectedSource && flows.some(f => f.source === state.selectedSource && f.target === ind.id));
+
+                const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                rect.setAttribute('x', '910');
+                rect.setAttribute('y', y - 20);
+                rect.setAttribute('width', '320');
+                rect.setAttribute('height', '45');
+                rect.setAttribute('fill', isActive ? (state.reverseMode ? '#d1fae5' : '#dbeafe') : 'white');
+                rect.setAttribute('stroke', state.reverseMode ? '#059669' : '#2563eb');
+                rect.setAttribute('stroke-width', isActive ? '3' : '2');
+                rect.setAttribute('rx', '4');
+                rect.style.filter = 'drop-shadow(0 1px 2px rgba(0,0,0,0.1))';
+                g.appendChild(rect);
+
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', '900');
+                circle.setAttribute('cy', y);
+                circle.setAttribute('r', '5');
+                circle.setAttribute('fill', state.reverseMode ? '#059669' : '#2563eb');
+                g.appendChild(circle);
+
+                const name = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                name.setAttribute('x', '925');
+                name.setAttribute('y', y - 5);
+                name.setAttribute('font-size', '14');
+                name.setAttribute('font-weight', '600');
+                name.setAttribute('fill', '#111827');
+                name.textContent = ind.name;
+                g.appendChild(name);
+
+                const subcategory = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                subcategory.setAttribute('x', '925');
+                subcategory.setAttribute('y', y + 10);
+                subcategory.setAttribute('font-size', '11');
+                subcategory.setAttribute('fill', '#6b7280');
+                subcategory.textContent = ind.subcategory;
+                g.appendChild(subcategory);
+
+                g.addEventListener('click', () => {
+                    state.showDetails = ind;
+                    state.selectedTarget = state.selectedTarget === ind.id ? null : ind.id;
+                    state.selectedSource = null;
+                    renderDiagram();
+                    renderDetails();
+                });
+
+                svg.appendChild(g);
+            });
+
+            const centerLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            centerLabel.setAttribute('x', '570');
+            centerLabel.setAttribute('y', '30');
+            centerLabel.setAttribute('font-size', '11');
+            centerLabel.setAttribute('fill', '#9ca3af');
+            centerLabel.setAttribute('text-anchor', 'middle');
+            centerLabel.textContent = state.reverseMode ? '← INFORMATION FLOW ←' : '→ VALUE EXTRACTION →';
+            svg.appendChild(centerLabel);
+
+            flows.forEach((flow) => {
+                const sourceIdx = suppressions.findIndex(s => s.id === flow.source);
+                const targetIdx = industries.findIndex(i => i.id === flow.target);
+                
+                const y1 = 70 + (sourceIdx * 60);
+                const y2 = 70 + (targetIdx * 60);
+                const strokeWidth = flow.strength * 4;
+
+                const isHighlighted = (state.selectedSource && state.selectedSource === flow.source) ||
+                    (state.selectedTarget && state.selectedTarget === flow.target);
+
+                const isVisible = (!state.selectedSource && !state.selectedTarget) || isHighlighted;
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                const pathD = state.reverseMode 
+                    ? `M 895 ${y2} C 650 ${y2}, 550 ${y1}, 305 ${y1}`
+                    : `M 305 ${y1} C 550 ${y1}, 650 ${y2}, 895 ${y2}`;
+                
+                path.setAttribute('d', pathD);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', state.reverseMode ? 'url(#reverse-gradient)' : `url(#gradient-${flow.source})`);
+                path.setAttribute('stroke-width', isHighlighted ? strokeWidth + 3 : strokeWidth);
+                path.setAttribute('opacity', isVisible ? (isHighlighted ? 0.9 : 0.4) : 0.1);
+                path.classList.add('flow-path');
+                
+                path.addEventListener('mouseenter', (e) => {
+                    state.hoveredFlow = flow;
+                    showTooltip(e, flow);
+                });
+                
+                path.addEventListener('mouseleave', () => {
+                    state.hoveredFlow = null;
+                    hideTooltip();
+                });
+
+                svg.appendChild(path);
+            });
+        }
+
+        function showTooltip(e, flow) {
+            const tooltip = document.getElementById('tooltip');
+            const source = suppressions.find(s => s.id === flow.source);
+            const target = industries.find(i => i.id === flow.target);
+            
+            tooltip.innerHTML = `
+                <div class="tooltip-title">${source.name}</div>
+                <div class="tooltip-arrow">${state.reverseMode ? '↑ Enables ↑' : '↓ Creates market for ↓'}</div>
+                <div class="tooltip-title">${target.name}</div>
+                <div class="tooltip-detail">
+                    ${state.reverseMode ? 
+                        `Alternative value: $${flow.value}B` : 
+                        `Dependency: ${flow.strength}/5 | $${flow.value}B market`}
+                </div>
+            `;
+            
+            tooltip.style.display = 'block';
+            tooltip.style.left = e.pageX + 10 + 'px';
+            tooltip.style.top = e.pageY + 10 + 'px';
+        }
+
+        function hideTooltip() {
+            document.getElementById('tooltip').style.display = 'none';
+        }
+
+        function renderDetails() {
+            const panel = document.getElementById('detailsPanel');
+            
+            if (!state.showDetails) {
+                panel.style.display = 'none';
+                return;
+            }
+
+            const detail = state.showDetails;
+            panel.style.display = 'block';
+            panel.className = 'details-panel';
+            panel.style.borderLeftColor = detail.color || '#2c3e50';
+
+            let html = `
+                <div class="details-header">
+                    <div class="details-content">
+                        <h3 class="details-title">${detail.name}</h3>
+                        <div class="details-info">`;
+
+            if (detail.description) {
+                html += `<p><strong>Description:</strong> ${detail.description}</p>`;
+            }
+            if (detail.fullExamples) {
+                html += `<p><strong>Examples:</strong> ${detail.fullExamples}</p>`;
+            }
+            if (detail.platforms) {
+                html += `<p><strong>Primary platforms:</strong> ${detail.platforms}</p>`;
+            }
+            if (detail.historicalSource) {
+                html += `<p style="color: #1d4ed8;"><strong>Replaces:</strong> ${detail.historicalSource}</p>`;
+            }
+            if (detail.impact) {
+                html += `<p><strong>Market impact:</strong> ${detail.impact}</p>`;
+            }
+            if (detail.mechanism) {
+                html += `<p><strong>Mechanism:</strong> ${detail.mechanism}</p>`;
+            }
+            if (detail.replacing) {
+                html += `<p style="color: #dc2626;"><strong>Displaced:</strong> ${detail.replacing}</p>`;
+            }
+            
+            if (detail.timeline) {
+                html += '<div class="timeline-box"><p class="timeline-title">📊 Suppression Timeline:</p>';
+                detail.timeline.forEach(event => {
+                    html += `<div class="timeline-event"><span class="timeline-year">${event.year}</span><span>${event.event}</span></div>`;
+                });
+                html += '</div>';
+            }
+
+            if (state.reverseMode && detail.reverseImpact) {
+                html += `<div class="scenario-box"><p class="scenario-title">⚡ Alternative Scenario:</p><p class="scenario-text">${detail.reverseImpact}</p></div>`;
+            }
+
+            if (state.reverseMode && detail.collapseScenario) {
+                html += `<div class="scenario-box"><p class="scenario-title">💡 Market Restructuring:</p><p class="scenario-text">${detail.collapseScenario}</p></div>`;
+            }
+
+            if (detail.value) {
+                if (detail.value > 100) {
+                    html += `<p style="font-size: 1.125rem; font-weight: 700; color: #111827; margin-top: 0.75rem;">Market size: $${detail.value}B annually`;
+                    if (state.selectedSource) {
+                        html += `<span style="display: block; font-size: 1rem; color: #2563eb; margin-top: 0.25rem;">Value extraction from this suppression: $${calculateExtractionFromSource(state.selectedSource)}B/year</span>`;
+                    }
+                    html += '</p>';
+                } else {
+                    html += `<p style="font-size: 1.125rem; font-weight: 700; color: #111827; margin-top: 0.75rem;">Suppression severity: ${detail.value}/100`;
+                    if (state.selectedSource) {
+                        html += `<span style="display: block; font-size: 1rem; color: #dc2626; margin-top: 0.25rem;">Annual extraction enabled: $${calculateExtractionFromSource(state.selectedSource)}B</span>`;
+                    }
+                    html += '</p>';
+                }
+            }
+
+            html += `
+                        </div>
+                    </div>
+                    <button class="close-btn" onclick="closeDetails()">×</button>
+                </div>
+            `;
+
+            panel.innerHTML = html;
+        }
+
+        function closeDetails() {
+            state.showDetails = null;
+            renderDetails();
+        }
+
+        renderDiagram();
+    </script>
+</body>
+</html>
